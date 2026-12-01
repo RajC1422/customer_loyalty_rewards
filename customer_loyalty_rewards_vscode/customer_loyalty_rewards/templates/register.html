@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Join BoxBonus{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <aside class="auth-aside">
+    <div><span class="brand-mark">BB</span><p class="eyebrow text-white-50 mt-3 mb-2">A little more in every box</p><h2>Make every purchase count.</h2><p>Join BoxBonus for free, save your points in one place, and enjoy the extras that come with being here.</p></div>
+    <p class="auth-aside-note mb-0">Your rewards journey starts with a name.</p>
+  </aside>
+  <div class="surface-card auth-panel">
+    <p class="eyebrow mb-2">Become a member</p>
+    <h1>Create your account</h1>
+    <p class="text-muted mb-4">It only takes a moment to get started.</p>
+    <form method="post">
+      <label class="form-label" for="name">Your name</label>
+      <input id="name" class="form-control mb-3" name="name" autocomplete="name" required>
+      <label class="form-label" for="email">Email address</label>
+      <input id="email" class="form-control mb-3" type="email" name="email" autocomplete="email" required>
+      <label class="form-label" for="password">Create a password</label>
+      <input id="password" class="form-control mb-2" type="password" name="password" minlength="8" autocomplete="new-password" required>
+      <p class="helper-note mb-4">Use at least 8 characters.</p>
+      <button class="btn btn-primary w-100" type="submit">Create my account</button>
+    </form>
+    <p class="mt-4 mb-0 text-muted">Already a member? <a class="fw-semibold" href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

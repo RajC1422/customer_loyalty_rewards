@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Admin overview · BoxBonus{% endblock %}
+{% block content %}
+<header class="admin-toolbar mb-4">
+  <div>
+    <span class="admin-label"><span class="status-dot"></span> Admin workspace</span>
+    <h1 class="page-title mt-3 mb-1">Rewards overview</h1>
+    <p class="text-muted mb-0">A clear view of your community and the codes powering it.</p>
+  </div>
+  <a class="btn btn-primary px-4" href="{{ url_for('admin_codes') }}">Manage reward codes <span aria-hidden="true">→</span></a>
+</header>
+
+<section class="row g-3 mb-4" aria-label="Program statistics">
+  {% for label, value, detail, accent in [
+    ('Customers', stats.customers, 'registered members', ''),
+    ('Codes created', stats.codes, 'all-time inventory', 'lime'),
+    ('Ready to use', stats.unused, 'unused codes', 'coral'),
+    ('Redeemed', stats.redeemed, 'successful claims', ''),
+    ('Points awarded', stats.points, 'across all members', 'lime')
+  ] %}
+  <div class="col-6 col-lg">
+    <div class="stat-card">
+      <span class="stat-accent {{ accent }}"></span>
+      <small>{{ label }}</small>
+      <div class="stat-value">{{ value }}</div>
+      <div class="stat-detail">{{ detail }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="surface-card mb-4">
+  <div class="section-heading mb-3">
+    <div><p class="eyebrow mb-1">Your community</p><h2>Customer leaderboard</h2></div>
+    <span class="badge text-bg-light">{{ customers|length }} members</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th>Customer</th><th>Email</th><th>Points</th><th>Member since</th></tr></thead>
+      <tbody>
+      {% for c in customers %}
+        <tr>
+          <td><div class="person-cell"><span class="avatar">{{ c.name[:1] }}</span><strong>{{ c.name }}</strong></div></td>
+          <td>{{ c.email }}</td>
+          <td><span class="points-pill">{{ c.points }} pts</span></td>
+          <td>{{ c.created_at[:10] }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4"><div class="empty-state my-2">Your first member will appear here after they join.</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="surface-card">
+  <div class="section-heading mb-2">
+    <div><p class="eyebrow mb-1">Live feed</p><h2>Recent activity</h2></div>
+    <span class="text-muted small">Latest 20 events</span>
+  </div>
+  {% if events %}
+  <div class="activity-list">
+    {% for e in events %}
+    <article class="activity-item">
+      <span class="activity-dot" aria-hidden="true"></span>
+      <div><p><strong>{{ e.event|replace('_', ' ')|title }}</strong> <span class="text-muted">· {{ e.details }}</span></p><small>{{ e.created_at }}</small></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state mt-3">No activity yet. Newly redeemed codes and generated codes will show here.</div>
+  {% endif %}
+</section>
+{% endblock %}

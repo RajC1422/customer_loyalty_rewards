@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Reward codes · BoxBonus{% endblock %}
+{% block content %}
+<header class="admin-toolbar mb-4">
+  <div>
+    <a class="text-decoration-none small fw-semibold" href="{{ url_for('admin_dashboard') }}">← Back to overview</a>
+    <h1 class="page-title mt-3 mb-1">Reward codes</h1>
+    <p class="text-muted mb-0">Create secure, one-time codes and keep an eye on their status.</p>
+  </div>
+  <span class="admin-label"><span class="status-dot"></span> {{ codes|length }} recent codes</span>
+</header>
+
+<section class="surface-card mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-5">
+      <p class="eyebrow mb-2">Create a new batch</p>
+      <h2 class="h3 fw-bold mb-2">Put a little extra in every box.</h2>
+      <p class="text-muted mb-0">Codes are stored securely. Copy and save the generated values right away; they are only displayed once.</p>
+    </div>
+    <div class="col-lg-7">
+      <form method="post" class="row g-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="code-count">Number of codes <span class="text-muted fw-normal">(1–100)</span></label>
+          <input id="code-count" class="form-control" type="number" min="1" max="100" name="count" value="5" required>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="code-points">Points per code <span class="text-muted fw-normal">(1–10,000)</span></label>
+          <input id="code-points" class="form-control" type="number" min="1" max="10000" name="points" value="10" required>
+        </div>
+        <div class="col-12"><button class="btn btn-primary w-100" type="submit">Generate secure codes <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </div>
+  {% if generated %}
+  <div class="code-reveal">
+    <strong class="d-block mb-1">Save these codes now</strong>
+    <p class="helper-note mb-2">For security, their readable values won't be shown again after you leave this page.</p>
+    {% for code in generated %}<code>{{ code }}</code>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="surface-card">
+  <div class="section-heading mb-3">
+    <div><p class="eyebrow mb-1">Inventory</p><h2>Latest codes</h2></div>
+    <span class="text-muted small">Readable code values are never stored.</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th>Code ID</th><th>Reward</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for c in codes %}
+        <tr>
+          <td><strong>#{{ c.id }}</strong></td>
+          <td><span class="points-pill">{{ c.points }} points</span></td>
+          <td><span class="badge text-bg-{{ 'success' if c.status=='redeemed' else ('secondary' if c.status=='disabled' else 'warning') }}">{{ c.status }}</span></td>
+          <td>{{ c.created_at[:10] }}</td>
+          <td>
+            {% if c.status=='unused' %}
+            <form method="post" action="{{ url_for('disable_code', code_id=c.id) }}" onsubmit="return confirm('Disable this unused code?');">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Disable</button>
+            </form>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5"><div class="empty-state my-2">No codes yet. Generate your first batch above.</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in · BoxBonus{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <aside class="auth-aside">
+    <div><span class="brand-mark">BB</span><p class="eyebrow text-white-50 mt-3 mb-2">Your bonus is waiting</p><h2>Good to see you again.</h2><p>Sign in to pick up where you left off and see what your points can do.</p></div>
+    <p class="auth-aside-note mb-0">One small code. One more reason to smile.</p>
+  </aside>
+  <div class="surface-card auth-panel">
+    <p class="eyebrow mb-2">Customer account</p>
+    <h1>Welcome back</h1>
+    <p class="text-muted mb-4">Sign in to your BoxBonus rewards.</p>
+    <form method="post">
+      <label class="form-label" for="email">Email address</label>
+      <input id="email" class="form-control mb-3" type="email" name="email" autocomplete="email" required>
+      <label class="form-label" for="password">Password</label>
+      <input id="password" class="form-control mb-4" type="password" name="password" autocomplete="current-password" required>
+      <button class="btn btn-primary w-100" type="submit">Sign in</button>
+    </form>
+    <p class="mt-4 mb-0 text-muted">New to BoxBonus? <a class="fw-semibold" href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

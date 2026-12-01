@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}My rewards · BoxBonus{% endblock %}
+{% block content %}
+<section class="welcome-row d-flex justify-content-between align-items-center flex-wrap gap-4">
+  <div>
+    <p class="eyebrow mb-2">Your rewards space</p>
+    <h1 class="page-title mb-2">Welcome back, {{ customer.name.split(' ')[0] }}<span aria-hidden="true">.</span></h1>
+    <p class="text-muted mb-0">A little bonus for every box. Keep your codes coming.</p>
+  </div>
+  <div class="points-box">
+    <small>Your balance</small>
+    <div class="points-number"><strong>{{ customer.points }}</strong><span>points</span></div>
+  </div>
+</section>
+
+<section class="card redeem-card mb-4">
+  <div class="card-body">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-2">Turn a code into points</p>
+        <h2 class="h3 fw-bold mb-2">What’s inside your box?</h2>
+        <p class="text-muted mb-0">Enter the unique reward code from your product insert. Every valid code can be redeemed once.</p>
+      </div>
+      <div class="col-lg-7">
+        <form method="post" action="{{ url_for('redeem') }}">
+          <label class="form-label" for="reward-code">Your reward code</label>
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <input id="reward-code" class="form-control form-control-lg code-input" name="code" placeholder="BOX-XXXX-XXXX" autocomplete="off" required maxlength="80" aria-describedby="code-hint">
+            <button class="btn btn-primary btn-lg px-4 text-nowrap" type="submit">Add points <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="code-hint" class="helper-note mt-2 mb-0">Codes are not case-sensitive. Check for spaces or look-alike characters.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="surface-card">
+  <div class="section-heading mb-3">
+    <div><p class="eyebrow mb-1">Your activity</p><h2>Redemption history</h2></div>
+    <span class="badge text-bg-light">{{ history|length }} {{ 'redemption' if history|length == 1 else 'redemptions' }}</span>
+  </div>
+  {% if history %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>Points earned</th><th>Date and time (UTC)</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for item in history %}
+          <tr>
+            <td><span class="points-pill">+{{ item.points_awarded }} points</span></td>
+            <td>{{ item.redeemed_at }}</td>
+            <td><span class="badge text-bg-success">Added</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">✦</div>
+      <strong class="d-block text-dark mb-1">Your first reward is waiting</strong>
+      <span>Redeem a code from inside your product box and your points will show up here.</span>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
